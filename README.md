@@ -9,8 +9,11 @@ This repository contains a Jupyter notebook that reproduces the main catalog sea
 
 Dependencies: `numpy scipy astropy pandas matplotlib requests ligo-gracedb`, and a LaTeX installation for the figure labels. No `healpy` or `ligo.skymap` is needed.
 
-Downloads are cached in `data_cache/`, which is not tracked. From an empty cache, the notebook downloads the BTS catalogue and about 1 GB from GraceDB; this took about 6 minutes on a laptop, and the cache grows to about 6 GB, mostly the resampled NSIDE-256 maps. With a full cache, the notebook runs in under a minute.
+Downloads are cached in `data_cache/`, which is not tracked. From an empty cache, the notebook downloads about 1 GB from GraceDB; this took about 6 minutes on a laptop, and the cache grows to about 6 GB, mostly the resampled NSIDE-256 maps. With a full cache, the notebook runs in under a minute.
+
+The ZTF BTS catalogue is updated continually: classifications, peak times and IAU names change. By default, the notebook therefore reads the snapshot used in Lasky+ (`data/bts_2026-11-10.csv`). Set `BTS_LIVE = True` in Step 1 to download the current catalogue instead; the numbers will then differ. For example, the catalogue as of 2026-12-11 contains 656 stripped-envelope SNe (121 Type IIb) in the same window, rather than 601 (107).
 
 ## Data
 
+- `data/bts_2026-11-10.csv`: the ZTF Bright Transient Survey catalogue (all classified sources, no quality cut; 10,988 entries), downloaded on 2026-11-10 from `https://sites.astro.caltech.edu/ztf/bts/explorer.php?f=s&subsample=all&format=csv`. Steps 1–8 read it by default.
 - `data/sn2019qwo_explosion_epoch.csv`: 3,510 posterior samples of the explosion epoch of SN 2019qwo (MJD), from a redback Arnett-model fit to its ZTF photometry (Lasky+). Step 8 uses them for the timing overlap.
